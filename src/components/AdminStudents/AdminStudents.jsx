@@ -85,14 +85,6 @@ export const scrollAdminToTop = () => {
   scrollContainers.forEach((el) => {
     if (el) el.scrollTop = 0;
   });
-
-  const topAnchor =
-    document.querySelector('.detail-navigation-bar') ||
-    document.querySelector('.class-students-detail-view') ||
-    document.querySelector('.admin-topbar');
-  if (topAnchor && typeof topAnchor.scrollIntoView === 'function') {
-    topAnchor.scrollIntoView({ behavior: 'instant', block: 'start' });
-  }
 };
 
 const AdminStudents = ({ initialOpenAdd = false, initialSelectedClassId = null }) => {
@@ -989,12 +981,12 @@ const AdminStudents = ({ initialOpenAdd = false, initialSelectedClassId = null }
             </div>
             <div className="summary-item">
               <span className="summary-label">Gender Breakdown</span>
-              <span className="summary-val" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ color: '#2563eb', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <span className="summary-val summary-gender-row">
+                <span className="summary-gender-boy">
                   <BoyIcon size={14} /> {totalBoys} Boys
                 </span>
-                <span>·</span>
-                <span style={{ color: '#db2777', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span className="summary-gender-dot">·</span>
+                <span className="summary-gender-girl">
                   <GirlIcon size={14} /> {totalGirls} Girls
                 </span>
               </span>

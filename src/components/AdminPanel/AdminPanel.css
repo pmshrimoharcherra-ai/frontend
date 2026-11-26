@@ -2,7 +2,9 @@
 .admin-layout {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   max-height: 100vh;
+  max-height: 100dvh;
   overflow: hidden;
   background-color: #f8fafc;
   font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
@@ -15,7 +17,9 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   max-height: 100vh;
+  max-height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
   min-width: 0;
@@ -1213,36 +1217,12 @@
   }
 
   .topbar-refresh-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #475569;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
+    padding: 7px 12px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
 
-.topbar-refresh-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
-  border-color: #cbd5e1;
-}
-
-.topbar-refresh-btn.spinning svg {
-  animation: adminSpin 0.8s linear infinite;
-}
-
-@keyframes adminSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.topbar-logout-btn {
+  .topbar-logout-btn {
     width: 34px;
     height: 34px;
     flex-shrink: 0;
@@ -1250,6 +1230,7 @@
 
   .admin-content-area {
     padding: 16px 14px;
+    min-width: 0;
   }
 }
 
@@ -1262,7 +1243,18 @@
     font-size: 14px;
   }
 
+  .topbar-refresh-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .topbar-refresh-btn span {
+    display: none;
+  }
+
   .admin-content-area {
-    padding: 12px 10px;
+    padding: 12px 10px 24px;
   }
 }

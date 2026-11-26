@@ -4,6 +4,7 @@
   flex-direction: column;
   gap: 24px;
   width: 100%;
+  min-width: 0;
 }
 
 /* Page Header */
@@ -27,6 +28,13 @@
   font-size: 13.5px;
   color: #64748b;
   margin: 0;
+}
+
+.students-page-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .add-student-btn-primary {
@@ -58,7 +66,7 @@
 /* Summary Bar */
 .students-summary-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
   gap: 16px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -72,6 +80,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .summary-label {
@@ -86,6 +95,27 @@
   font-size: 16px;
   font-weight: 700;
   color: #0f172a;
+}
+
+.summary-gender-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.summary-gender-boy {
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.summary-gender-girl {
+  color: #db2777;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .summary-val.badge-highlight {
@@ -214,6 +244,8 @@
   padding: 4px;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 
 .caste-toggle-btn {
@@ -226,6 +258,7 @@
   border-radius: 7px;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .caste-toggle-btn:hover {
@@ -243,7 +276,7 @@
 /* Caste Cards Grid */
 .caste-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -255,6 +288,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1731,6 +1765,9 @@
   border-radius: 20px;
   width: 100%;
   max-width: 520px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
   padding: 28px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1887,16 +1924,17 @@
 
 .m-card-top-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
 }
 
 .m-card-name-group {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   min-width: 0;
+  flex: 1;
 }
 
 .m-roll-pill {
@@ -1913,6 +1951,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  flex: 1;
 }
 
 .m-student-name {
@@ -1920,9 +1959,8 @@
   font-weight: 700;
   color: #0f172a;
   margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+  word-break: break-word;
 }
 
 .m-student-id {
@@ -2058,12 +2096,165 @@
 
 /* Responsive */
 @media (max-width: 768px) {
-  .class-cards-grid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  .admin-students-container {
+    gap: 18px;
   }
 
-  .form-row-grid {
+  .students-page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .students-page-header h2 {
+    font-size: 19px;
+  }
+
+  .students-page-header p {
+    font-size: 13px;
+  }
+
+  .students-page-header .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .students-page-header .header-actions .universal-search-header-btn,
+  .students-page-header .header-actions .export-excel-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .students-page-header .header-actions .add-student-btn-primary {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .students-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .summary-val {
+    font-size: 14.5px;
+  }
+
+  .caste-distribution-section {
+    padding: 16px 14px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+  }
+
+  .caste-section-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .caste-header-left {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .caste-header-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .caste-section-title {
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+
+  .caste-section-subtitle {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .caste-tab-toggle-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .caste-toggle-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .caste-cards-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .caste-dist-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .wing-section {
+    margin-bottom: 24px;
+  }
+
+  .wing-title-row {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .wing-title-row h3 {
+    font-size: 15px;
+  }
+
+  .wing-caste-pill {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .class-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .class-card-item {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .class-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .class-number-pill {
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+
+  .student-count-display {
+    font-size: 24px;
+  }
+
+  .form-row-grid,
+  .form-row-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .student-form-modal-card {
+    padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .detail-navigation-bar {
@@ -2095,7 +2286,16 @@
   }
 
   .banner-class-title-row h2 {
-    font-size: 22px;
+    font-size: 21px;
+  }
+
+  .banner-meta {
+    font-size: 12.5px;
+    line-height: 1.65;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
   }
 
   .banner-actions {
@@ -2105,6 +2305,7 @@
     gap: 10px;
   }
 
+  .universal-search-header-btn.view2-btn,
   .export-excel-btn,
   .attendance-sheet-btn-secondary,
   .add-student-btn-primary {
@@ -2116,11 +2317,27 @@
   .table-controls-bar {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
   .search-input-box {
     max-width: 100%;
     width: 100%;
+    min-width: 0;
+  }
+
+  .search-input-box input {
+    text-overflow: ellipsis;
+  }
+
+  .bottom-bar-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .scroll-to-top-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .desktop-table-view {
@@ -2137,10 +2354,72 @@
     background: transparent;
     border: none;
     box-shadow: none;
+    overflow-x: visible;
+  }
+
+  .admin-export-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    font-size: 12.5px;
   }
 }
 
 @media (max-width: 480px) {
+  .students-page-header .header-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .students-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    padding: 12px;
+  }
+
+  .summary-item:nth-child(3),
+  .summary-item:nth-child(4) {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+  }
+
+  .caste-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .caste-metric-pill.pending {
+    grid-column: 1 / -1;
+  }
+
+  .class-cards-grid {
+    gap: 10px;
+  }
+
+  .class-card-item {
+    padding: 12px 10px;
+  }
+
+  .card-gender-breakdown {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .card-gender-chip {
+    padding: 4px 6px;
+    gap: 4px;
+    font-size: 11px;
+    min-width: fit-content;
+  }
+
+  .gender-chip-text {
+    font-size: 10.5px;
+  }
+
+  .gender-chip-text strong {
+    font-size: 11.5px;
+  }
+
   .m-card-info-grid {
     grid-template-columns: 1fr;
   }
@@ -2156,7 +2435,32 @@
   }
 
   .m-actions-section {
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .m-btn-view-details,
+  .m-btn-edit-student,
+  .m-btn-mark-att {
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  .class-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .students-summary-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .m-actions-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3339,14 +3643,29 @@
   }
 
   .universal-search-input-mock {
-    padding: 10px 14px;
+    padding: 10px 12px;
     gap: 10px;
   }
 
   .mock-placeholder {
     font-size: 13px;
+    white-space: normal;
+    line-height: 1.38;
+    overflow: visible;
   }
 
+  .kbd-shortcut-pill,
+  .mock-right .kbd-shortcut-pill {
+    display: none;
+  }
+
+  .mock-right .universal-search-action-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
   .mock-right .universal-search-action-btn {
     display: none;
   }

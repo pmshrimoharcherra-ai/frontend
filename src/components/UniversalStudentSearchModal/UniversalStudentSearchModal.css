@@ -722,11 +722,47 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .universal-search-backdrop {
-    padding: 16px 10px 10px;
+    padding: 12px 10px 10px;
   }
 
   .universal-search-modal-card {
-    max-height: calc(100vh - 32px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 14px;
+  }
+
+  .universal-search-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .universal-search-input-wrapper {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .universal-modal-input {
+    font-size: 14px;
+    min-width: 0;
+  }
+
+  .universal-search-subbar {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .universal-category-pills {
+    width: 100%;
+  }
+
+  .universal-search-results-body {
+    padding: 12px 14px;
+    max-height: calc(100vh - 220px);
+    max-height: calc(100dvh - 220px);
+  }
+
+  .guide-examples-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .u-card-header {
@@ -736,14 +772,34 @@
 
   .u-card-actions {
     width: 100%;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
   .u-details-grid {
     grid-template-columns: 1fr;
   }
 
+  .universal-search-footer {
+    padding: 10px 14px;
+  }
+
+  .footer-shortcuts {
+    display: none;
+  }
+
+  .footer-close-btn {
+    width: 100%;
+    padding: 8px 14px;
+  }
+
   .esc-hint {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-examples-grid {
+    grid-template-columns: 1fr;
   }
 }
